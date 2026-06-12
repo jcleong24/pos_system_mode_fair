@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Kedai POS - Pitch Proposal</title>
+  <style>
+    @page { size: A4 landscape; margin: 0; }
+    * { box-sizing: border-box; }
+    :root {
+      --ink: #10231d;
+      --muted: #61736c;
+      --green: #087f5b;
+      --green-2: #15a376;
+      --mint: #ddf5eb;
+      --cream: #f7f3eb;
+      --white: #ffffff;
+      --line: #d9e3df;
+      --amber: #f0ad36;
+      --navy: #142b3a;
+    }
+    html, body { margin: 0; padding: 0; background: #dfe6e3; color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; }
+    .page {
+      width: 297mm;
+      height: 210mm;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      background: var(--cream);
+      padding: 17mm 19mm 14mm;
+    }
+    .page:last-child { page-break-after: auto; }
+    .page-no { position: absolute; right: 18mm; bottom: 8mm; font-size: 9pt; color: var(--muted); }
+    .eyebrow { color: var(--green); font-size: 10pt; font-weight: 800; letter-spacing: 2.2px; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 8mm; font-size: 38pt; line-height: 1.02; letter-spacing: -1.6px; }
+    h2 { margin-bottom: 5mm; font-size: 26pt; line-height: 1.08; letter-spacing: -0.8px; }
+    h3 { margin-bottom: 2mm; font-size: 14pt; }
+    p { font-size: 12pt; line-height: 1.5; color: var(--muted); }
+    .lead { font-size: 17pt; line-height: 1.45; color: #29443a; }
+    .small { font-size: 9.5pt; line-height: 1.4; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11mm; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: 5mm; padding: 6mm; box-shadow: 0 3mm 10mm rgba(22, 55, 43, .07); }
+    .card p:last-child { margin-bottom: 0; }
+    .icon { width: 10mm; height: 10mm; border-radius: 3mm; display: grid; place-items: center; margin-bottom: 4mm; background: var(--mint); color: var(--green); font-size: 15pt; font-weight: 800; }
+    .pill { display: inline-block; padding: 2.2mm 4mm; border-radius: 99px; background: var(--mint); color: var(--green); font-size: 9.5pt; font-weight: 700; }
+    .accent { color: var(--green); }
+    .dark { background: var(--navy); color: white; }
+    .dark p, .dark .small { color: #c6d7d1; }
+    .dark .eyebrow { color: #6ee7b7; }
+    .cover { background: linear-gradient(125deg, #f8f5ed 0 54%, #0b7658 54% 100%); }
+    .cover-copy { width: 53%; padding-top: 18mm; }
+    .cover-mark { display: flex; align-items: center; gap: 4mm; margin-bottom: 18mm; font-size: 14pt; font-weight: 800; }
+    .logo { width: 13mm; height: 13mm; border-radius: 4mm; display: grid; place-items: center; background: var(--green); color: white; font-size: 17pt; }
+    .cover-panel { position: absolute; right: 17mm; top: 24mm; width: 102mm; height: 156mm; border-radius: 7mm; background: white; box-shadow: 0 8mm 20mm rgba(0,0,0,.18); padding: 7mm; transform: rotate(-1.5deg); }
+    .mock-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 4mm; border-bottom: 1px solid var(--line); font-size: 9pt; font-weight: 700; }
+    .mock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 5mm; }
+    .mock-item { padding: 4mm; border: 1px solid var(--line); border-radius: 3mm; min-height: 28mm; }
+    .mock-item b { display: block; margin-top: 7mm; font-size: 9pt; }
+    .mock-item span { color: var(--green); font-size: 10pt; font-weight: 800; }
+    .mock-cart { margin-top: 5mm; padding: 4mm; border-radius: 3mm; background: #eff7f4; }
+    .mock-total { display: flex; justify-content: space-between; margin-top: 4mm; font-weight: 800; }
+    .mock-pay { margin-top: 4mm; padding: 3mm; text-align: center; border-radius: 2mm; color: white; background: var(--green); font-size: 9pt; font-weight: 700; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; margin-top: 7mm; }
+    .stat { padding: 5mm; border-left: 1.5mm solid var(--green); background: rgba(255,255,255,.6); }
+    .stat strong { display: block; font-size: 22pt; color: var(--green); }
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; align-items: stretch; margin-top: 8mm; }
+    .step { position: relative; padding: 6mm 4mm; text-align: center; border: 1px solid var(--line); border-radius: 4mm; background: white; }
+    .step:not(:last-child)::after { content: "›"; position: absolute; right: -3.5mm; top: 13mm; z-index: 2; color: var(--green); font-size: 22pt; font-weight: 700; }
+    .step-no { width: 8mm; height: 8mm; display: grid; place-items: center; margin: 0 auto 3mm; border-radius: 50%; background: var(--green); color: white; font-weight: 800; }
+    .step p { margin: 0; font-size: 9.5pt; }
+    .screen { overflow: hidden; border: 1px solid var(--line); border-radius: 4mm; background: white; box-shadow: 0 4mm 12mm rgba(12, 46, 35, .12); }
+    .screen img { display: block; width: 100%; }
+    .screen-caption { padding: 3mm 4mm; font-size: 9pt; color: var(--muted); }
+    .feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; margin-top: 5mm; }
+    .feature { font-size: 10.5pt; color: #29443a; }
+    .feature::before { content: "✓"; color: var(--green); font-weight: 900; margin-right: 2mm; }
+    .architecture { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8mm; align-items: center; margin-top: 9mm; }
+    .layer { padding: 7mm; min-height: 80mm; border-radius: 5mm; background: white; border-top: 2mm solid var(--green); box-shadow: 0 3mm 10mm rgba(20,43,58,.08); }
+    .layer ul { margin: 5mm 0 0; padding-left: 5mm; color: var(--muted); font-size: 10.5pt; line-height: 1.7; }
+    .tech { display: inline-block; margin: 1mm .8mm 0 0; padding: 1.8mm 3mm; border-radius: 99px; background: #ecf4f1; color: #275a49; font-size: 9pt; font-weight: 700; }
+    .compare { width: 100%; border-collapse: collapse; margin-top: 5mm; background: white; border-radius: 4mm; overflow: hidden; }
+    .compare th, .compare td { padding: 4mm; border-bottom: 1px solid var(--line); text-align: left; font-size: 10pt; }
+    .compare th { background: #eaf5f1; color: var(--green); }
+    .compare tr:last-child td { border-bottom: 0; }
+    .timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; margin-top: 8mm; }
+    .phase { min-height: 92mm; padding: 6mm; border-radius: 5mm; background: white; border: 1px solid var(--line); }
+    .phase strong { display: block; margin: 3mm 0; font-size: 16pt; color: var(--green); }
+    .phase ul { margin: 0; padding-left: 5mm; font-size: 10pt; line-height: 1.65; color: var(--muted); }
+    .ask { display: grid; grid-template-columns: 1.15fr .85fr; gap: 12mm; margin-top: 8mm; }
+    .checklist { list-style: none; margin: 0; padding: 0; }
+    .checklist li { margin-bottom: 4mm; padding-left: 8mm; position: relative; font-size: 12pt; line-height: 1.4; }
+    .checklist li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 5mm; height: 5mm; border-radius: 50%; color: white; background: var(--green); text-align: center; font-size: 8pt; line-height: 5mm; }
+    .callout { padding: 8mm; border-radius: 5mm; background: var(--green); color: white; }
+    .callout p { color: #dcf5ec; }
+    .footer-note { position: absolute; left: 19mm; bottom: 8mm; font-size: 8.5pt; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div class="cover-copy">
+      <div class="cover-mark"><span class="logo">K</span> Kedai POS</div>
+      <div class="eyebrow">Pitch Proposal · June 2026</div>
+      <h1>A simpler way for small F&amp;B teams to take orders and get paid.</h1>
+      <p class="lead">A focused point-of-sale MVP designed for fast counter service, accurate cash handling, and clear digital receipts.</p>
+      <p class="small">Prepared for pilot and commercial discussion</p>
+    </div>
+    <div class="cover-panel">
+      <div class="mock-header"><span>NEW ORDER</span><span>Current order</span></div>
+      <div class="mock-grid">
+        <div class="mock-item"><small>Main</small><b>Nasi Lemak</b><span>RM 8.90</span></div>
+        <div class="mock-item"><small>Main</small><b>Chicken Rice</b><span>RM 9.50</span></div>
+        <div class="mock-item"><small>Beverage</small><b>Teh Tarik</b><span>RM 3.20</span></div>
+        <div class="mock-item"><small>Snack</small><b>Curry Puff</b><span>RM 2.50</span></div>
+      </div>
+      <div class="mock-cart">
+        <b>2 × Nasi Lemak</b><br><small>1 × Teh Tarik</small>
+        <div class="mock-total"><span>Total</span><span>RM 21.00</span></div>
+        <div class="mock-pay">Pay with cash</div>
+      </div>
+    </div>
+    <div class="footer-note">Confidential working proposal</div><div class="page-no">01</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">The Opportunity</div>
+    <h2>Counter service should be fast, not administratively heavy.</h2>
+    <div class="grid-2">
+      <div>
+        <p class="lead">Small F&amp;B operators often need only a reliable menu, cart, cash checkout, and receipt workflow. Larger POS products can introduce cost and complexity before the outlet needs them.</p>
+        <div class="stat-row">
+          <div class="stat"><strong>1</strong><span>clear cashier flow</span></div>
+          <div class="stat"><strong>0</strong><span>unnecessary MVP modules</span></div>
+          <div class="stat"><strong>100%</strong><span>integer-cent money logic</span></div>
+        </div>
+      </div>
+      <div class="grid-3" style="grid-template-columns:1fr;gap:4mm">
+        <div class="card"><div class="icon">1</div><h3>Manual mistakes</h3><p>Hand-calculated totals and change create avoidable queue friction and reconciliation risk.</p></div>
+        <div class="card"><div class="icon">2</div><h3>Overloaded systems</h3><p>Teams may pay for roles, reporting, integrations, and workflows they are not ready to operate.</p></div>
+        <div class="card"><div class="icon">3</div><h3>Weak transaction history</h3><p>Without stored order and receipt records, resolving customer questions becomes harder.</p></div>
+      </div>
+    </div>
+    <div class="footer-note">Problem framing is based on the target MVP workflow and should be validated during pilot discovery.</div><div class="page-no">02</div>
+  </section>
+
+  <section class="page dark">
+    <div class="eyebrow">The Solution</div>
+    <h2>Kedai POS keeps the essential transaction path obvious.</h2>
+    <p class="lead">The cashier can move from menu selection to paid receipt in five steps, while the backend independently verifies pricing and payment.</p>
+    <div class="flow">
+      <div class="step"><div class="step-no">1</div><h3>Choose</h3><p>Select available menu items.</p></div>
+      <div class="step"><div class="step-no">2</div><h3>Adjust</h3><p>Increase, decrease, or remove quantities.</p></div>
+      <div class="step"><div class="step-no">3</div><h3>Collect</h3><p>Enter cash received.</p></div>
+      <div class="step"><div class="step-no">4</div><h3>Validate</h3><p>Server recalculates total and change.</p></div>
+      <div class="step"><div class="step-no">5</div><h3>Receipt</h3><p>Store and display the paid transaction.</p></div>
+    </div>
+    <div class="grid-3" style="margin-top:9mm">
+      <div class="card" style="color:var(--ink)"><h3>Menu control</h3><p>Create, edit, disable, and delete menu items with prices stored in cents.</p></div>
+      <div class="card" style="color:var(--ink)"><h3>Cash confidence</h3><p>Underpayment is rejected and change is calculated consistently.</p></div>
+      <div class="card" style="color:var(--ink)"><h3>Atomic records</h3><p>Order, item snapshots, payment, and receipt succeed or roll back together.</p></div>
+    </div>
+    <div class="page-no">03</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">Working MVP</div>
+    <h2>Built and integrated, not just conceptual.</h2>
+    <div class="grid-2" style="grid-template-columns:1.25fr .75fr;gap:9mm">
+      <div class="screen">
+        <img src="cashier-screen.png" alt="Kedai POS cashier screen" />
+        <div class="screen-caption">Live cashier interface: menu area, cart, cash received, total, and change.</div>
+      </div>
+      <div>
+        <span class="pill">Current build</span>
+        <div class="feature-list" style="grid-template-columns:1fr;margin-top:7mm">
+          <div class="feature">Responsive cashier page</div>
+          <div class="feature">Category-filtered menu</div>
+          <div class="feature">Frontend cart state</div>
+          <div class="feature">Cash-only checkout</div>
+          <div class="feature">Persistent receipt lookup</div>
+          <div class="feature">Menu-management interface</div>
+          <div class="feature">Five seeded menu items</div>
+          <div class="feature">API validation and clear errors</div>
+        </div>
+        <div class="card" style="margin-top:8mm">
+          <h3>Deliberately excluded</h3>
+          <p class="small">Login, roles, kitchen display, reporting, tax, discounts, service charge, online gateways, and printer integration. These remain future modules, not hidden MVP complexity.</p>
+        </div>
+      </div>
+    </div>
+    <div class="page-no">04</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">Technology</div>
+    <h2>A maintainable architecture with clear ownership.</h2>
+    <div class="architecture">
+      <div class="layer">
+        <h3>Frontend</h3>
+        <span class="tech">Next.js</span><span class="tech">React</span><span class="tech">Tailwind</span><span class="tech">ShadCN-style UI</span>
+        <ul><li>Focused components</li><li>Feature hooks for business state</li><li>Single API data-access module</li><li>Responsive cashier workflow</li></ul>
+      </div>
+      <div class="layer">
+        <h3>Backend</h3>
+        <span class="tech">Java 21</span><span class="tech">Spring Boot</span><span class="tech">JPA</span><span class="tech">Flyway</span>
+        <ul><li>Controller/service/repository layers</li><li>Request validation</li><li>Transactional checkout</li><li>Consistent API errors</li></ul>
+      </div>
+      <div class="layer">
+        <h3>Data</h3>
+        <span class="tech">PostgreSQL 16</span><span class="tech">Docker</span><span class="tech">Integer cents</span>
+        <ul><li>Relational integrity</li><li>Historical order-item snapshots</li><li>Versioned migrations</li><li>Database constraints</li></ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:7mm;display:flex;justify-content:space-between;align-items:center">
+      <div><h3 style="margin-bottom:1mm">Quality signal</h3><p class="small">Backend tests cover menu, checkout, payment validation, receipt behavior, and error paths.</p></div>
+      <div style="font-size:27pt;font-weight:900;color:var(--green)">21 passing tests</div>
+    </div>
+    <div class="page-no">05</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">Commercial Positioning</div>
+    <h2>Start with operational value; expand only when demand is proven.</h2>
+    <table class="compare">
+      <thead><tr><th>Customer need</th><th>MVP response</th><th>Future expansion</th></tr></thead>
+      <tbody>
+        <tr><td>Take orders quickly</td><td>Menu cards and cart controls</td><td>Table service, modifiers, kitchen routing</td></tr>
+        <tr><td>Handle cash accurately</td><td>Validated cash and automatic change</td><td>Card, QR, and gateway integrations</td></tr>
+        <tr><td>Maintain menu</td><td>Simple CRUD and availability</td><td>Variants, inventory, scheduled menus</td></tr>
+        <tr><td>Resolve transaction questions</td><td>Stored receipt lookup</td><td>Search, refunds, reports, exports</td></tr>
+      </tbody>
+    </table>
+    <div class="grid-3" style="margin-top:8mm">
+      <div class="card"><h3>Pilot setup</h3><p>One-time onboarding and configuration for a small number of outlets.</p></div>
+      <div class="card"><h3>Subscription option</h3><p>Monthly software and support plan after usage and support needs are validated.</p></div>
+      <div class="card"><h3>Add-on growth</h3><p>Charge separately for integrations and operational modules requested by customers.</p></div>
+    </div>
+    <p class="small" style="margin-top:6mm">Pricing is intentionally not fixed in this proposal. It should be tested against pilot support effort, hosting cost, outlet size, and willingness to pay.</p>
+    <div class="page-no">06</div>
+  </section>
+
+  <section class="page">
+    <div class="eyebrow">Pilot Plan</div>
+    <h2>A short path from MVP to evidence.</h2>
+    <div class="timeline">
+      <div class="phase"><span class="pill">Week 1</span><strong>Prepare</strong><ul><li>Select 1-2 pilot outlets</li><li>Load actual menus</li><li>Confirm device and network setup</li><li>Train cashier users</li></ul></div>
+      <div class="phase"><span class="pill">Week 2</span><strong>Operate</strong><ul><li>Run live counter orders</li><li>Capture errors and friction</li><li>Monitor failed checkout attempts</li><li>Provide direct support</li></ul></div>
+      <div class="phase"><span class="pill">Week 3</span><strong>Improve</strong><ul><li>Fix usability issues</li><li>Refine receipt presentation</li><li>Improve deployment and backups</li><li>Document operations</li></ul></div>
+      <div class="phase"><span class="pill">Week 4</span><strong>Decide</strong><ul><li>Review success metrics</li><li>Confirm next modules</li><li>Validate pricing approach</li><li>Plan wider rollout</li></ul></div>
+    </div>
+    <div class="grid-3" style="margin-top:7mm">
+      <div class="stat"><strong>Speed</strong><span>Time from first item to paid receipt</span></div>
+      <div class="stat"><strong>Accuracy</strong><span>Payment or change-related corrections</span></div>
+      <div class="stat"><strong>Adoption</strong><span>Orders completed without assistance</span></div>
+    </div>
+    <div class="page-no">07</div>
+  </section>
+
+  <section class="page dark">
+    <div class="eyebrow">Proposal</div>
+    <h2>Move from a working MVP to a measured pilot.</h2>
+    <div class="ask">
+      <div>
+        <p class="lead">The immediate goal is not to become a full enterprise POS. It is to prove that a focused product can make counter operations simpler and more dependable for a clearly defined customer.</p>
+        <ul class="checklist">
+          <li>Approve a small pilot scope and target outlet profile.</li>
+          <li>Nominate an operating partner for weekly feedback.</li>
+          <li>Agree on success metrics before live usage begins.</li>
+          <li>Prioritize the next module using observed demand.</li>
+        </ul>
+      </div>
+      <div class="callout">
+        <div class="eyebrow" style="color:#b9f5df">The Ask</div>
+        <h2 style="font-size:24pt;margin-top:3mm">Pilot Kedai POS for four weeks.</h2>
+        <p>Use real menus and real cash transactions in a controlled outlet environment. At the end of the pilot, make a data-backed go, refine, or stop decision.</p>
+        <div style="margin-top:9mm;padding-top:6mm;border-top:1px solid rgba(255,255,255,.25)">
+          <b style="font-size:13pt">Decision-ready outputs</b>
+          <p class="small" style="margin-top:2mm">Usage evidence · cashier feedback · support effort · feature priorities · commercial assumptions</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-note" style="color:#a9c0b8">Kedai POS · Pitch Proposal · June 2026</div><div class="page-no">08</div>
+  </section>
+</body>
+</html>
