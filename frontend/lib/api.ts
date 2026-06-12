@@ -1,4 +1,4 @@
-import type { MenuItem, Receipt } from "@/lib/types";
+import type { MenuItem, MenuItemInput, Receipt } from "@/lib/types";
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, {
@@ -16,9 +16,9 @@ async function request<T>(url: string, init?: RequestInit): Promise<T> {
 
 export const api = {
   menu: () => request<MenuItem[]>("/api/menu-items"),
-  createMenuItem: (item: Omit<MenuItem, "id" | "createdAt" | "updatedAt">) =>
+  createMenuItem: (item: MenuItemInput) =>
     request<MenuItem>("/api/menu-items", { method: "POST", body: JSON.stringify(item) }),
-  updateMenuItem: (id: number, item: Omit<MenuItem, "id" | "createdAt" | "updatedAt">) =>
+  updateMenuItem: (id: number, item: MenuItemInput) =>
     request<MenuItem>(`/api/menu-items/${id}`, { method: "PUT", body: JSON.stringify(item) }),
   deleteMenuItem: (id: number) => request<void>(`/api/menu-items/${id}`, { method: "DELETE" }),
   checkout: (items: Array<{ menuItemId: number; quantity: number }>, cashReceivedCents: number) =>

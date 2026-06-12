@@ -10,6 +10,13 @@ export type MenuItem = {
 
 export type CartItem = MenuItem & { quantity: number };
 
+export type MenuItemInput = {
+  name: string;
+  category: string;
+  priceCents: number;
+  isAvailable: boolean;
+};
+
 export type Receipt = {
   receiptNumber: string;
   orderNumber: string;
