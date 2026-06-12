@@ -1,18 +1,19 @@
-package com.example.pos.order;
+package com.example.pos.checkout.dto;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.PositiveOrZero;
 
 import java.util.List;
 
 public record CheckoutRequest(
         @NotEmpty List<@Valid CheckoutItemRequest> items,
-        @Min(0) int cashReceivedCents
+        @NotNull @PositiveOrZero Integer cashReceivedCents
 ) {
     public record CheckoutItemRequest(
             @NotNull Long menuItemId,
-            @Min(1) int quantity
+            @NotNull @Positive Integer quantity
     ) {}
 }

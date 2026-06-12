@@ -1,5 +1,7 @@
 package com.example.pos.menu;
 
+import com.example.pos.menu.dto.MenuItemRequest;
+import com.example.pos.menu.dto.MenuItemResponse;
 import com.example.pos.shared.NotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,7 +18,9 @@ public class MenuItemService {
 
     @Transactional(readOnly = true)
     public List<MenuItemResponse> findAll() {
-        return repository.findAllByOrderByCategoryAscNameAsc().stream().map(MenuItemResponse::from).toList();
+        return repository.findAllByOrderByCategoryAscNameAsc().stream()
+                .map(MenuItemResponse::from)
+                .toList();
     }
 
     @Transactional(readOnly = true)
@@ -45,7 +49,8 @@ public class MenuItemService {
     }
 
     private MenuItem getEntity(long id) {
-        return repository.findById(id).orElseThrow(() -> new NotFoundException("Menu item not found: " + id));
+        return repository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Menu item not found: " + id));
     }
 
     private void apply(MenuItem item, MenuItemRequest request) {

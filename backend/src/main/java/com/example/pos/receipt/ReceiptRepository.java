@@ -1,4 +1,4 @@
-package com.example.pos.order;
+package com.example.pos.receipt;
 
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;

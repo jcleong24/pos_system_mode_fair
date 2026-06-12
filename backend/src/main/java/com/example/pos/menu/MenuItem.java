@@ -3,8 +3,6 @@ package com.example.pos.menu;
 import jakarta.persistence.*;
 import java.time.OffsetDateTime;
 
-// starting with the persistence and transaction boundary. Checkout will recalculate every price from PostgreSQL, reject unavailable items or insufficient cash, and create the order, item snapshots, payment, and receipt in one database transaction.
-
 @Entity
 @Table(name = "menu_items")
 public class MenuItem {

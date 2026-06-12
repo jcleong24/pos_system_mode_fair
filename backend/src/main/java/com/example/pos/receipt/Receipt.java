@@ -1,6 +1,8 @@
-package com.example.pos.order;
+package com.example.pos.receipt;
 
+import com.example.pos.order.Order;
 import jakarta.persistence.*;
+
 import java.time.OffsetDateTime;
 
 @Entity
@@ -21,7 +23,9 @@ public class Receipt {
     private OffsetDateTime createdAt;
 
     @PrePersist
-    void onCreate() { createdAt = OffsetDateTime.now(); }
+    void onCreate() {
+        createdAt = OffsetDateTime.now();
+    }
 
     public String getReceiptNumber() { return receiptNumber; }
     public void setReceiptNumber(String receiptNumber) { this.receiptNumber = receiptNumber; }

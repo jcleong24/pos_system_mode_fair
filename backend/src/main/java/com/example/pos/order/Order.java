@@ -1,5 +1,7 @@
 package com.example.pos.order;
 
+import com.example.pos.payment.Payment;
+import com.example.pos.receipt.Receipt;
 import jakarta.persistence.*;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;

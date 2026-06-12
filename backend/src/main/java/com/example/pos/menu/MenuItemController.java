@@ -1,5 +1,7 @@
 package com.example.pos.menu;
 
+import com.example.pos.menu.dto.MenuItemRequest;
+import com.example.pos.menu.dto.MenuItemResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -16,14 +18,20 @@ public class MenuItemController {
     }
 
     @GetMapping
-    public List<MenuItemResponse> findAll() { return service.findAll(); }
+    public List<MenuItemResponse> findAll() {
+        return service.findAll();
+    }
 
     @GetMapping("/{id}")
-    public MenuItemResponse findById(@PathVariable long id) { return service.findById(id); }
+    public MenuItemResponse findById(@PathVariable long id) {
+        return service.findById(id);
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public MenuItemResponse create(@Valid @RequestBody MenuItemRequest request) { return service.create(request); }
+    public MenuItemResponse create(@Valid @RequestBody MenuItemRequest request) {
+        return service.create(request);
+    }
 
     @PutMapping("/{id}")
     public MenuItemResponse update(@PathVariable long id, @Valid @RequestBody MenuItemRequest request) {
@@ -32,5 +40,7 @@ public class MenuItemController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable long id) { service.delete(id); }
+    public void delete(@PathVariable long id) {
+        service.delete(id);
+    }
 }

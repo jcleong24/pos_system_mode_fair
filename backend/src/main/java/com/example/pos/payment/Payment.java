@@ -1,6 +1,8 @@
-package com.example.pos.order;
+package com.example.pos.payment;
 
+import com.example.pos.order.Order;
 import jakarta.persistence.*;
+
 import java.time.OffsetDateTime;
 
 @Entity
@@ -32,7 +34,9 @@ public class Payment {
     private OffsetDateTime createdAt;
 
     @PrePersist
-    void onCreate() { createdAt = OffsetDateTime.now(); }
+    void onCreate() {
+        createdAt = OffsetDateTime.now();
+    }
 
     public void setOrder(Order order) { this.order = order; }
     public PaymentMethod getMethod() { return method; }
