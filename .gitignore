@@ -1,1 +1,10 @@
-node_modules
+.env
+.idea/
+.vscode/
+
+backend/target/
+
+frontend/.next/
+frontend/node_modules/
+frontend/.env.local
+npm-debug.log*
